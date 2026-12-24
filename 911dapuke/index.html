@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911打朴克_911打朴克玩法规则_911打朴克技巧技巧</title>
+<meta name="description" content="911打朴克是流行的扑克纸牌玩法，本文介绍911打朴克规则、出牌顺序、常见牌型、实战技巧与新手注意事项。">
+<meta name="keywords" content="911打朴克,911打朴克玩法,911打朴克规则,911打朴克技巧">
+<meta name="theme-color" content="#0f3d5c">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f3d5c;
+  --brand-2:#176b8a;
+  --brand-3:#2fe0c8;
+  --ink:#16232e;
+  --ink-soft:#4a5b68;
+  --line:#d7e2ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(15,61,92,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.6px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em;font-weight:800;letter-spacing:.01em}
+h1{font-size:clamp(1.7rem,4.6vw,2.9rem)}
+h2{font-size:clamp(1.35rem,2.6vw,2rem)}
+h3{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+p{margin:0 0 1em;color:var(--ink-soft)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.btn{
+  display:inline-flex;align-items:center;gap:.5em;
+  padding:.7em 1.35em;border-radius:999px;border:2px solid transparent;
+  font-weight:700;cursor:pointer;font-size:.95rem;
+  transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+  background:var(--brand);color:#fff;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,61,92,.28)}
+.btn:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+.btn.ghost:hover{background:rgba(15,61,92,.08);box-shadow:none}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:900;color:var(--brand);letter-spacing:.04em;display:flex;align-items:center;gap:.5rem}
+.logo span{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:10px;background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;font-size:.78em;letter-spacing:0}
+.nav-desktop{display:flex;gap:.35rem;align-items:center}
+.nav-desktop a{padding:.5em .85em;border-radius:999px;font-weight:600;font-size:.93rem;color:var(--ink-soft);transition:background .2s,color .2s}
+.nav-desktop a:hover,.nav-desktop a:focus-visible{background:rgba(23,107,138,.12);color:var(--brand);outline:none}
+.nav-toggle{display:none;background:transparent;border:2px solid var(--line);border-radius:10px;padding:.42em .6em;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+.nav-toggle i{display:block;width:22px;height:2px;background:var(--brand);margin:4px 0;transition:.25s}
+.nav-toggle[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-mobile{display:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#0a2f47 0%,#0f3d5c 45%,#176b8a 100%);
+  padding:clamp(3rem,7vw,5.6rem) 0 clamp(2.6rem,6vw,4.4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(47,224,200,.28),transparent 42%),
+             radial-gradient(circle at 12% 88%,rgba(120,190,255,.22),transparent 46%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero .eyebrow{display:inline-block;padding:.32em .9em;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:.82rem;letter-spacing:.14em;margin-bottom:1.1rem}
+.hero h1{color:#fff;margin-bottom:.6em}
+.hero h1 em{font-style:normal;color:var(--brand-3)}
+.hero p{color:rgba(255,255,255,.86);font-size:1.02rem;max-width:33em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero .btn{background:var(--brand-3);color:#06303a}
+.hero .btn:hover{box-shadow:0 10px 22px rgba(47,224,200,.4)}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.22);transform:rotate(1.1deg)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;max-width:34em}
+.hero-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.9em 1em}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-3)}
+.hero-stats small{color:rgba(255,255,255,.78);font-size:.8rem}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.sec-head{max-width:46em;margin-bottom:2.2rem}
+.sec-head .kicker{color:var(--brand-2);font-weight:800;letter-spacing:.16em;font-size:.78rem;text-transform:uppercase}
+.sec-head h2{margin-top:.35em}
+.alt{background:#fff}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.4rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(15,61,92,.16);border-color:#b6d3e2}
+.card .num{
+  display:inline-grid;place-items:center;width:2.4em;height:2.4em;border-radius:12px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;margin-bottom:.8em;
+}
+.card h3{margin-bottom:.4em}
+.card p{margin-bottom:0;font-size:.95rem}
+
+.feature-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.feature-img img{width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* rules timeline */
+.timeline{display:grid;gap:1rem}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow)}
+.step .dot{width:2.6em;height:2.6em;border-radius:50%;display:grid;place-items:center;background:rgba(23,107,138,.12);color:var(--brand);font-weight:800;border:2px solid rgba(23,107,138,.28)}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  padding:.45em 1.05em;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink-soft);font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto;flex-wrap:wrap}
+.search-box input{
+  padding:.55em 1em;border-radius:999px;border:1.5px solid var(--line);min-width:12em;font-size:.9rem;
+  background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand-2);border-color:var(--brand-2)}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.tech-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem;box-shadow:0 6px 18px rgba(15,61,92,.08);transition:.22s}
+.tech-card:hover{transform:translateY(-4px);border-color:#9fcee0}
+.tech-card h3{font-size:1.02rem;margin-bottom:.35em}
+.tech-card .tag{display:inline-block;font-size:.74rem;font-weight:800;color:var(--brand-2);background:rgba(23,107,138,.1);padding:.15em .7em;border-radius:999px;margin-bottom:.55em}
+.tech-card p{font-size:.9rem;margin-bottom:.8em}
+.tech-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.mini-btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.3em .85em;
+  font-size:.82rem;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini-btn:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+.mini-btn.liked{background:#e8455c;border-color:#e8455c;color:#fff}
+.mini-btn.saved{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.empty-tip{grid-column:1/-1;text-align:center;padding:2.2rem;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* faq */
+.faq{display:grid;gap:.8rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.2rem;box-shadow:0 6px 16px rgba(15,61,92,.07);transition:border-color .2s}
+.faq details[open]{border-color:var(--brand-2)}
+.faq summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4em;color:var(--brand-2);line-height:1;transition:transform .2s}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:3px solid var(--brand-3);outline-offset:3px;border-radius:8px}
+.faq .faq-body{padding-bottom:1rem;font-size:.94rem;color:var(--ink-soft)}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#0f3d5c,#176b8a 62%,#1b8ea8);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:0 20px 44px rgba(15,61,92,.28);
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:rgba(255,255,255,.85);margin-bottom:0}
+.cta-band .btn{background:var(--brand-3);color:#06303a}
+.cta-band .btn:hover{box-shadow:0 10px 22px rgba(47,224,200,.42)}
+
+/* footer */
+.site-footer{background:#0a2a3d;color:rgba(255,255,255,.72);padding:2.6rem 0 1.6rem;margin-top:2.5rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.04em}
+.site-footer a{color:rgba(255,255,255,.72);font-size:.9rem;display:block;padding:.18em 0;transition:color .2s}
+.site-footer a:hover{color:var(--brand-3)}
+.site-footer .logo{color:#fff;margin-bottom:.6rem}
+.site-footer p{color:rgba(255,255,255,.6);font-size:.88rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:rgba(255,255,255,.55)}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,26px);
+  background:#0a2a3d;color:#fff;padding:.7em 1.35em;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:120;
+  box-shadow:0 12px 26px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.28s;z-index:110;box-shadow:0 10px 22px rgba(15,61,92,.34);
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{background:var(--brand-2)}
+.top-btn:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{transform:none;max-width:640px}
+  .grid-3,.tech-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-desktop{display:none}
+  .nav-toggle{display:block}
+  .nav-mobile{display:none;border-top:1px solid var(--line);padding:.6rem 0 1rem}
+  .nav-mobile.open{display:block}
+  .nav-mobile a{display:block;padding:.65em .9em;border-radius:10px;font-weight:600;color:var(--ink-soft)}
+  .nav-mobile a:hover{background:rgba(23,107,138,.1);color:var(--brand)}
+  .grid-3,.grid-2,.tech-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1}
+  .footer-grid{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"911打朴克",
+  "url":"https://www.911dapuke.example/",
+  "description":"911打朴克玩法规则、出牌顺序、常见牌型与实战技巧介绍。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"911打朴克",
+    "url":"https://www.911dapuke.example/"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span>9</span>911打朴克</a>
+    <nav class="nav-desktop" aria-label="主导航">
+      <a href="#overview">玩法概览</a>
+      <a href="#flow">出牌流程</a>
+      <a href="#skills">技巧卡库</a>
+      <a href="#tips">常见问题</a>
+      <a href="#join">入门指引</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="展开或收起导航" aria-expanded="false" aria-controls="navMobile">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="navMobile" aria-label="移动端导航">
+    <div class="wrap">
+      <a href="#overview">玩法概览</a>
+      <a href="#flow">出牌流程</a>
+      <a href="#skills">技巧卡库</a>
+      <a href="#tips">常见问题</a>
+      <a href="#join">入门指引</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">PAOKE · 911 RULES</span>
+        <h1>911打朴克，一局看懂<em>牌序与节奏</em></h1>
+        <p>911打朴克是一种节奏明快、规则清晰的扑克纸牌玩法。三位玩家围坐，以九张、一张、一张的起手结构展开，围绕顺子、对子与关键牌力争夺先手。本文用通俗语言梳理911打朴克的完整规则、常见牌型与实战细节，帮助新手快速上手。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#flow">查看出牌流程</a>
+          <a class="btn ghost" href="#skills">进入技巧卡库</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>9+1+1</strong><small>起手牌结构</small></div>
+          <div><strong>3人</strong><small>标准对局势</small></div>
+          <div><strong>5类</strong><small>核心牌型分类</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1541278107931-e006523892df?auto=format&fit=crop&w=1000&q=70" alt="911打朴克牌局中三位玩家围坐桌面出牌的近景" width="1000" height="667" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="overview" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Overview</div>
+        <h2>911打朴克玩法概览</h2>
+        <p>911打朴克得名于起手牌的分发方式：每人先取九张主力手牌，再各补一张观察牌与一张机动牌。这样的结构让牌局在开局阶段就具备较强的可读性，也决定了它偏向短平快的对局风格。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="num">A</div>
+          <h3>牌序清晰</h3>
+          <p>911打朴克的出牌顺序按顺时针轮转，每次只允许打出同类型牌型。清晰牌序降低了沟通成本，让新手也能在几局之内摸清节奏。</p>
+        </article>
+        <article class="card">
+          <div class="num">B</div>
+          <h3>牌型集中</h3>
+          <p>常见牌型集中在单张、对子、三张、顺子与连对五类，911打朴克不设复杂花色联动，记忆负担小，适合朋友聚会时快速开局。</p>
+        </article>
+        <article class="card">
+          <div class="num">C</div>
+          <h3>容错较高</h3>
+          <p>由于机动牌的存在，911打朴克在开局阶段保留了补救空间，一时出牌失误仍有机会通过后续轮次调整手牌结构。</p>
+        </article>
+        <article class="card">
+          <div class="num">D</div>
+          <h3>时长可控</h3>
+          <p>单局平均在八到十二轮之间结束，911打朴克非常适合作为短时休闲项目，也便于在活动中安排多轮小组循环。</p>
+        </article>
+        <article class="card">
+          <div class="num">E</div>
+          <h3>记牌友好</h3>
+          <p>牌数精简意味着需要记忆的信息量明显下降，练习911打朴克记牌时可以优先锁定关键牌点，再逐步扩展到全牌池。</p>
+        </article>
+        <article class="card">
+          <div class="num">F</div>
+          <h3>策略有层次</h3>
+          <p>表面规则简单，但911打朴克在留牌、拆牌与压制时机上仍有不少思考空间，熟练玩家之间的对局往往更考验预判能力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Flow</div>
+        <h2>911打朴克出牌流程拆解</h2>
+        <p>理解911打朴克的关键在于掌握每一轮的动作边界。以下流程按实际对局顺序排列，覆盖发牌、叫先手、出牌与结算四个阶段。</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <div class="dot">1</div>
+          <div>
+            <h3>发牌与起手确认</h3>
+            <p>洗牌后由庄家起始，按顺时针每人依次取牌，形成九张主力牌加两张辅助牌的起手结构。确认手牌张数无误后进入叫先手环节，起手牌中关键牌点较多的玩家通常更有意愿争取先出。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot">2</div>
+          <div>
+            <h3>确定先手与轮转方向</h3>
+            <p>先手确定后，911打朴克的出牌方向固定为顺时针。先手可选择任意合法牌型开局，之后各家必须在同一牌型上跟进，或选择不出并等待下一轮。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot">3</div>
+          <div>
+            <h3>跟牌与压制判定</h3>
+            <p>跟牌必须与当前牌型一致且点数更高。若两家连续选择不出，桌面清空，最后出牌的玩家获得新一轮先手权，911打朴克在此处形成主要的攻防转换节点。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot">4</div>
+          <div>
+            <h3>收尾与积分结算</h3>
+            <p>率先出完手牌的玩家结束本轮。剩余手牌按张数与关键牌力折算积分，三人分别记录成绩，911打朴克建议以多轮累计方式平衡运气成分。</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:2rem">
+        <figure class="feature-img">
+          <img src="https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=900&q=70" alt="911打朴克桌面摊开的手牌与准备出牌的牌序细节" width="900" height="600" loading="lazy">
+        </figure>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+          <h3>关于牌型的统一约定</h3>
+          <p>911打朴克对牌型大小采用固定排序：单张按点数比较，对子与三张按主体点数比较，顺子长度相同方可比较。连对需至少两对且点数连续。开局前建议对上述约定达成一致，避免对局中出现争议。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Skill Cards</div>
+        <h2>911打朴克技巧卡库</h2>
+        <p>以下技巧按主题分类整理，可点击标签筛选，也可用关键词检索。每条技巧都标注了适用阶段，方便对照实际牌局查阅。</p>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="chip active" data-tag="all">全部</button>
+        <button class="chip" data-tag="开局">开局</button>
+        <button class="chip" data-tag="中盘">中盘</button>
+        <button class="chip" data-tag="收尾">收尾</button>
+        <button class="chip" data-tag="记牌">记牌</button>
+        <div class="search-box">
+          <input type="search" id="skillSearch" placeholder="输入关键词，如 顺子 / 留牌" aria-label="搜索技巧卡">
+          <button class="mini-btn" id="copyLink" type="button">复制链接</button>
+        </div>
+      </div>
+      <div class="tech-grid" id="techGrid">
+        <article class="tech-card" data-tag="开局">
+          <span class="tag">开局</span>
+          <h3>先看结构再定首发</h3>
+          <p>起手九张中若存在连续点数对或长顺子雏形，优先考虑以此作为首轮出牌方向，避免过早打散可成组的牌。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="18">赞 <span>18</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="开局">
+          <span class="tag">开局</span>
+          <h3>机动牌保留到最后思路</h3>
+          <p>911打朴克的两张辅助牌不必急着打出，可先观察两家跟牌倾向，再决定以补顺还是拆单的方式使用。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="14">赞 <span>14</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="中盘">
+          <span class="tag">中盘</span>
+          <h3>牌型压制要卡节奏</h3>
+          <p>中盘阶段若手中持有明显高点单牌，可直接作为压制手段使用，迫使对手提前交出关键牌力。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="22">赞 <span>22</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="中盘">
+          <span class="tag">中盘</span>
+          <h3>顺子拆分先算出口</h3>
+          <p>当顺子无法一次出完时，拆分成两组短顺往往比整体保留更稳，尤其在手牌张数接近尾声时。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="11">赞 <span>11</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="收尾">
+          <span class="tag">收尾</span>
+          <h3>留一张保底牌</h3>
+          <p>手牌压缩到三张以内时，尽量保留一张中等点数单牌作为保底，避免出现只能跟牌却无牌可出的窘境。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="26">赞 <span>26</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="收尾">
+          <span class="tag">收尾</span>
+          <h3>最后两轮避免贪大</h3>
+          <p>收尾阶段的目标是尽快清空手牌，强行用最高点数压制可能反而让对手在下轮获得先手，需权衡得失。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="9">赞 <span>9</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="记牌">
+          <span class="tag">记牌</span>
+          <h3>锁定关键牌点</h3>
+          <p>911打朴克记牌可从高点数牌入手，先记录是否已经出现，再结合出牌方向推测剩余牌分布。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="17">赞 <span>17</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="记牌">
+          <span class="tag">记牌</span>
+          <h3>记录对手跳过轮次</h3>
+          <p>选择不出往往传递了手牌结构信息。连续两次不出的玩家通常是牌型受限，可在后续轮次针对性施压。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="13">赞 <span>13</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="tech-card" data-tag="中盘">
+          <span class="tag">中盘</span>
+          <h3>先手价值重于牌面大小</h3>
+          <p>在911打朴克中，获取新一轮先手权往往比单次压制更有价值，出牌选择应围绕先手权展开。</p>
+          <div class="tech-actions">
+            <button class="mini-btn like-btn" type="button" data-likes="20">赞 <span>20</span></button>
+            <button class="mini-btn save-btn" type="button">收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>把911打朴克练成手中的节奏感</h2>
+          <p>技巧需要在对局中反复验证。建议先固定使用一到两条技巧，连续打上十局再增加新的观察点，学习曲线会更平滑。</p>
+        </div>
+        <div>
+          <a class="btn" href="#join">查看入门指引</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>911打朴克常见问题</h2>
+        <p>整理玩家在学习911打朴克过程中最常提出的疑问，点击问题即可展开查看解答。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>911打朴克的名字是如何来的？</summary>
+          <div class="faq-body">名称来自起手牌的分发结构：每人九张主力牌，再各补一张观察牌与一张机动牌。这种发牌方式让开局信息更充分，也让对局在较短轮次内形成攻防转换。</div>
+        </details>
+        <details>
+          <summary>新手需要多久才能熟悉911打朴克规则？</summary>
+          <div class="faq-body">多数玩家在三到五局内可以完成基础规则记忆，真正影响体验的是牌型判断与出牌节奏。建议先专注单张与对子两类牌型，熟练后再引入顺子与连对。</div>
+        </details>
+        <details>
+          <summary>911打朴克允许三张以上的组合牌型吗？</summary>
+          <div class="faq-body">标准规则中包含三张组合，但通常不作为主要进攻手段，更多用于清理手牌。若牌局中约定增加连对，需事先确认长度与比较方式。</div>
+        </details>
+        <details>
+          <summary>为什么我总是拿不到先手？</summary>
+          <div class="faq-body">先手获取与叫牌判断、留牌结构都有关。可以尝试在收尾阶段保留一张中等点数单牌，同时在对手连续不出时主动争取新一轮先手，而不是被动跟牌。</div>
+        </details>
+        <details>
+          <summary>911打朴克可以增加第四位玩家吗？</summary>
+          <div class="faq-body">标准对局为三人，增加人数会改变发牌张数与牌型密度，需要重新约定起手张数和比较规则，建议在固定玩法下保持三人结构以保证节奏一致。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Start</div>
+        <h2>911打朴克入门指引</h2>
+        <p>准备一场911打朴克对局只需要一副标准扑克、一张桌子和三位参与者。按以下步骤即可开始你的第一局。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>准备清单</h3>
+          <p>确认牌面完整无缺，提前约定牌型大小与积分规则，记录本用于多轮累计。三人就座后按顺时针确定位置，避免中途换位影响出牌顺序。</p>
+        </div>
+        <div class="card">
+          <h3>练习建议</h3>
+          <p>先用慢节奏完成两局全流程，重点记住牌型判定与先手转换；随后尝试连续记录每轮出牌，并配合911打朴克记牌技巧进行复盘，进步会更明显。</p>
+        </div>
+        <figure class="feature-img">
+          <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=70" alt="911打朴克玩家在桌边记录牌局与整理手牌的场景" width="900" height="600" loading="lazy">
+        </figure>
+        <figure class="feature-img">
+          <img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?auto=format&fit=crop&w=900&q=70" alt="911打朴克三人对局中出牌与观察牌面的俯视画面" width="900" height="600" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">911打朴克</div>
+        <p>专注整理911打朴克玩法规则与实战技巧，帮助玩家在轻松氛围中理解牌序、掌握节奏、提升对局体验。</p>
+      </div>
+      <div>
+        <h4>玩法导航</h4>
+        <a href="#overview">玩法概览</a>
+        <a href="#flow">出牌流程</a>
+        <a href="#skills">技巧卡库</a>
+      </div>
+      <div>
+        <h4>学习资源</h4>
+        <a href="#tips">常见问题</a>
+        <a href="#join">入门指引</a>
+        <a href="#top">返回顶部</a>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <a href="#overview">规则说明</a>
+        <a href="#flow">牌型约定</a>
+        <a href="#join">准备清单</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 911打朴克 · 内容仅供规则学习与休闲参考</span>
+      <span>理性娱乐，健康生活</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="top-btn" id="topBtn" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toggle=document.getElementById('navToggle');
+  var mobile=document.getElementById('navMobile');
+  toggle.addEventListener('click',function(){
+    var open=toggle.getAttribute('aria-expanded')==='true';
+    toggle.setAttribute('aria-expanded',String(!open));
+    mobile.classList.toggle('open',!open);
+  });
+  mobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      mobile.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+
+  var chips=document.querySelectorAll('#filterBar .chip');
+  var cards=document.querySelectorAll('#techGrid .tech-card');
+  var search=document.getElementById('skillSearch');
+  var currentTag='all';
+  function applyFilter(){
+    var kw=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var tagOk=(currentTag==='all')||(c.dataset.tag===currentTag);
+      var textOk=(kw==='')||(c.textContent.toLowerCase().indexOf(kw)>-1);
+      var ok=tagOk&&textOk;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    var tip=document.getElementById('emptyTip');
+    if(shown===0){
+      if(!tip){
+        tip=document.createElement('div');
+        tip.id='emptyTip';
+        tip.className='empty-tip';
+        tip.textContent='没有找到匹配的技巧卡，请更换关键词或切换分类。';
+        document.getElementById('techGrid').appendChild(tip);
+      }
+    }else if(tip){tip.remove();}
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentTag=chip.dataset.tag;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input',applyFilter);
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var n=parseInt(span.textContent,10);
+      var liked=btn.classList.toggle('liked');
+      span.textContent=liked?n+1:n;
+      showToast(liked?'已点赞这条技巧':'已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'已收藏':'收藏';
+      showToast(saved?'已加入收藏':'已取消收藏');
+    });
+  });
+
+  var copyLink=document.getElementById('copyLink');
+  copyLink.addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      },function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+      catch(e){showToast('复制失败，请手动复制地址栏链接');}
+      ta.remove();
+    }
+  });
+
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>420);
+  });
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
