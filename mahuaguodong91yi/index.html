@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻花果冻91_手工麻花果冻老字号_经典酥脆软糯零食品牌</title>
+<meta name="description" content="麻花果冻91专注手工麻花与果冻双线制作，传统工艺现炸酥脆、果冻柔滑弹口，提供礼盒定制、门店加盟与批发合作，酥脆软糯一站式零食体验。">
+<meta name="keywords" content="麻花果冻91,麻花,果冻,手工麻花,零食品牌,礼盒">
+<meta name="author" content="麻花果冻91">
+<meta property="og:title" content="麻花果冻91_手工麻花果冻老字号_经典酥脆软糯零食品牌">
+<meta property="og:description" content="麻花果冻91以手工麻花与柔滑果冻为核心，现炸现发、礼盒定制、门店加盟与推广合作开放中。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#c1440e;
+  --brand-deep:#8a2f0a;
+  --brand-soft:#f6e2d3;
+  --accent:#1f6f6b;
+  --accent-soft:#dceceb;
+  --ink:#1e2022;
+  --ink-2:#4a4f55;
+  --ink-3:#767c84;
+  --line:#e2e0dc;
+  --surface:#fffdfa;
+  --surface-2:#f4f2ee;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(30,32,34,.08);
+  --shadow-sm:0 4px 14px rgba(30,32,34,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--surface);
+  line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0 0 .6em;line-height:1.3;font-weight:700}
+h1{font-size:clamp(1.8rem,4.2vw,3rem);letter-spacing:.02em}
+h2{font-size:clamp(1.4rem,2.8vw,2.05rem)}
+h3{font-size:clamp(1.1rem,1.6vw,1.3rem)}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- 顶部进度条 ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));z-index:999;transition:width .1s linear}
+
+/* ---------- 头部导航 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,253,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.16rem;color:var(--brand-deep);letter-spacing:.01em}
+.logo-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  background:radial-gradient(circle at 30% 30%,#e86a1f,#b5380a);
+  display:grid;place-items:center;color:#fff;font-size:.86rem;font-weight:700;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.15);
+}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;font-size:.95rem;color:var(--ink-2);cursor:pointer;
+}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{
+  padding:8px 13px;border-radius:9px;font-size:.95rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.nav-links a.is-current{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#fdf3ea 0%,#f7ece2 46%,#e6f0ef 100%);
+  padding:clamp(48px,7vw,96px) 0 clamp(44px,6vw,84px);
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-10vw;width:42vw;height:42vw;
+  background:radial-gradient(circle,rgba(193,68,14,.12),transparent 68%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:6px 15px;font-size:.82rem;color:var(--brand-deep);letter-spacing:.06em;
+  margin-bottom:18px;box-shadow:var(--shadow-sm);
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.hero h1 span{color:var(--brand)}
+.hero-lead{color:var(--ink-2);font-size:1.04rem;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  padding:13px 26px;border-radius:11px;font-weight:600;font-size:.97rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(193,68,14,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);box-shadow:0 12px 26px rgba(193,68,14,.34)}
+.btn-ghost{background:transparent;border-color:var(--brand);color:var(--brand-deep)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,34px);margin-top:34px;padding-top:26px;border-top:1px dashed var(--line)}
+.hero-stats div strong{display:block;font-size:clamp(1.35rem,2.4vw,1.8rem);color:var(--brand-deep);line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:var(--ink-3)}
+.hero-art{position:relative}
+.hero-art img{border-radius:20px;box-shadow:var(--shadow);object-fit:cover;width:100%;aspect-ratio:4/3.2}
+.hero-badge{
+  position:absolute;left:-14px;bottom:24px;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;padding:12px 18px;
+  box-shadow:var(--shadow);font-size:.88rem;color:var(--ink-2);display:flex;gap:10px;align-items:center;
+}
+.hero-badge b{color:var(--brand-deep);font-size:1.05rem}
+
+/* ---------- 通用 section ---------- */
+section{scroll-margin-top:78px}
+.section{padding:clamp(48px,6vw,86px) 0}
+.section-head{max-width:72ch;margin-bottom:clamp(26px,3.4vw,44px)}
+.section-head .kicker{
+  display:block;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:10px;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.section-alt{background:var(--surface-2)}
+.section-ink{background:#20262b;color:#e9edf0}
+.section-ink h2,.section-ink h3{color:#fff}
+.section-ink p,.section-ink li{color:#c2ccd2}
+.section-ink .kicker{color:#f2a670}
+
+/* ---------- 产品卡片 ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tag{
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:8px 18px;font-size:.9rem;color:var(--ink-2);cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-deep)}
+.tag.is-active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(193,68,14,.26)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:clamp(16px,2.4vw,26px)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#e8d3c2}
+.card-media{position:relative;overflow:hidden;background:#eee}
+.card-media img{width:100%;aspect-ratio:16/11;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-badge{
+  position:absolute;top:12px;left:12px;background:rgba(30,32,34,.78);
+  color:#fff;font-size:.75rem;padding:4px 11px;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.06rem;margin-bottom:8px}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin-bottom:14px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.price{color:var(--brand-deep);font-weight:700;font-size:1rem}
+.price small{color:var(--ink-3);font-weight:400;font-size:.76rem;margin-left:3px}
+.actions{display:flex;gap:6px}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+  background:var(--surface);border-radius:9px;padding:6px 10px;font-size:.8rem;
+  color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.icon-btn.is-liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep);font-weight:600}
+.icon-btn.is-saved{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.empty-tip{
+  grid-column:1/-1;text-align:center;padding:44px 20px;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface);
+}
+
+/* ---------- 工艺时间线 ---------- */
+.timeline{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.timeline li{position:relative;padding:0 0 28px 26px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{
+  content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--brand);
+}
+.timeline h3{font-size:1.04rem;margin-bottom:6px}
+.timeline p{color:var(--ink-2);font-size:.92rem;margin-bottom:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px);align-items:center}
+.two-col img{border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;width:100%;aspect-ratio:4/3}
+
+/* ---------- 数据条 ---------- */
+.figure-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.figure{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:var(--radius);padding:22px 20px;
+}
+.figure strong{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:#f2a670;line-height:1.15}
+.figure span{font-size:.88rem}
+
+/* ---------- 资讯 ---------- */
+.news-list{display:grid;gap:16px}
+.news-item{
+  display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;transition:box-shadow .2s,border-color .2s;
+}
+.news-item:hover{box-shadow:var(--shadow-sm);border-color:#e8d3c2}
+.news-date{
+  text-align:center;background:var(--brand-soft);border-radius:10px;padding:10px 4px;
+  color:var(--brand-deep);line-height:1.25;
+}
+.news-date b{display:block;font-size:1.24rem}
+.news-date span{font-size:.76rem}
+.news-item h3{font-size:1.03rem;margin-bottom:6px}
+.news-item p{font-size:.9rem;color:var(--ink-2);margin-bottom:0}
+
+/* ---------- FAQ ---------- */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:none}
+.faq summary{
+  cursor:pointer;padding:17px 22px;font-weight:600;font-size:.98rem;
+  list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;
+  transition:background .18s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:var(--surface-2)}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700;font-size:1.05rem;transition:transform .2s}
+.faq details[open] summary::after{content:"－"}
+.faq .faq-answer{padding:0 22px 18px;color:var(--ink-2);font-size:.92rem}
+
+/* ---------- 表单/合作 ---------- */
+.coop{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,3.6vw,48px);align-items:start}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,2.6vw,30px);box-shadow:var(--shadow-sm)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:var(--ink-2)}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  font-size:.94rem;font-family:inherit;background:var(--surface);color:var(--ink);
+  transition:border-color .18s,box-shadow .18s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,111,107,.14);outline:none;
+}
+.form-note{font-size:.8rem;color:var(--ink-3);margin-top:10px}
+.form-msg{margin-top:12px;font-size:.9rem;color:var(--accent);font-weight:600;min-height:1.2em}
+
+/* ---------- 页脚 ---------- */
+.site-footer{background:#20262b;color:#c2ccd2;padding:clamp(38px,5vw,62px) 0 26px;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(20px,3vw,40px)}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:14px}
+.site-footer a{color:#c2ccd2;transition:color .18s}
+.site-footer a:hover{color:#f2a670}
+.footer-links li{margin-bottom:8px}
+.footer-bottom{
+  margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.82rem;color:#8e9aa2;
+}
+
+/* ---------- 浮动控件 ---------- */
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--brand-deep);
+  font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);z-index:180;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s;
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);
+  background:#20262b;color:#fff;padding:12px 24px;border-radius:999px;
+  font-size:.9rem;z-index:400;opacity:0;pointer-events:none;transition:all .3s;
+  box-shadow:0 12px 30px rgba(0,0,0,.24);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-art{order:-1}
+  .coop{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:6px}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:2px;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    padding:10px clamp(16px,4vw,40px) 16px;
+    box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 12px;border-radius:9px}
+  .hero-stats{gap:18px}
+  .hero-badge{position:static;margin-top:14px;display:inline-flex}
+  .news-item{grid-template-columns:1fr;gap:10px}
+  .news-date{display:inline-block;width:auto;padding:6px 12px;text-align:left}
+  .news-date b,.news-date span{display:inline}
+  .news-date span{margin-left:6px}
+  .footer-grid{grid-template-columns:1fr;gap:26px}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+}
+@media (max-width:480px){
+  .card-grid{grid-template-columns:1fr}
+  .btn{padding:12px 20px;font-size:.92rem}
+  .hero-cta{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="麻花果冻91 首页">
+      <span class="logo-mark" aria-hidden="true">91</span>
+      <span>麻花果冻91</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#top">首页</a>
+      <a href="#products">招牌产品</a>
+      <a href="#craft">手工工艺</a>
+      <a href="#news">品牌动态</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">合作咨询</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">手工麻花 · 柔滑果冻 · 双线出品</span>
+        <h1 id="heroTitle"><span>麻花果冻91</span>，一酥一弹的经典零食</h1>
+        <p class="hero-lead">麻花果冻91以传统手工麻花与鲜果果冻双线并进：面皮现揉现醒、油温分次掌控，果冻以果汁与卡拉胶比例反复调试，入口柔滑弹口。从街角小作坊到今日的中央车间，我们坚持每一批都现制现发，让酥脆与软糯在一袋零食里同时成立。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#products">查看招牌产品</a>
+          <a class="btn btn-ghost" href="#contact">洽谈合作</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>18 年</strong><span>手工麻花制作经验</span></div>
+          <div><strong>9 道</strong><span>麻花成形与控温工序</span></div>
+          <div><strong>32 城</strong><span>门店与渠道覆盖</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=70" alt="麻花果冻91刚出锅的手工麻花，表面呈金黄酥脆的螺旋纹理" loading="eager" width="900" height="720">
+        <div class="hero-badge">
+          <b>现制</b>
+          <span>当日揉面 · 分次控温<br>不隔夜发货</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品 -->
+  <section class="section" id="products" aria-labelledby="prodTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Signature Selection</span>
+        <h2 id="prodTitle">麻花果冻91 招牌产品线</h2>
+        <p>我们把产品分成三条主线：手工麻花、鲜果果冻与双味礼盒。每条线都保留小批量手工环节，可按屏幕下方标签筛选，查看每一款的口感、规格与推荐场景。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="产品分类筛选">
+        <button class="tag is-active" data-filter="all">全部产品</button>
+        <button class="tag" data-filter="mahua">手工麻花</button>
+        <button class="tag" data-filter="jelly">鲜果果冻</button>
+        <button class="tag" data-filter="gift">双味礼盒</button>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="mahua">
+          <div class="card-media">
+            <span class="card-badge">经典款</span>
+            <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=700&q=70" alt="麻花果冻91原味酥脆麻花，三股拧合、色泽金黄" loading="lazy" width="700" height="481">
+          </div>
+          <div class="card-body">
+            <h3>原味酥脆麻花</h3>
+            <p>低糖配方，面坯三股拧合，双油温分炸，冷后依旧脆而不硬，适合追剧与办公室常备。</p>
+            <div class="card-foot">
+              <span class="price">¥29<small>/ 袋 220g</small></span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-like="0" aria-label="为原味酥脆麻花点赞">👍 <span class="like-count">128</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏原味酥脆麻花">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="mahua">
+          <div class="card-media">
+            <span class="card-badge">热销</span>
+            <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=700&q=70" alt="麻花果冻91红糖椒香麻花，表面撒有细砂糖与椒香粒" loading="lazy" width="700" height="481">
+          </div>
+          <div class="card-body">
+            <h3>红糖椒香麻花</h3>
+            <p>红糖熬浆裹味，微辣椒香收尾，甜度被辣意托住，适合作为晚餐后的解腻小食。</p>
+            <div class="card-foot">
+              <span class="price">¥32<small>/ 袋 200g</small></span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-like="0" aria-label="为红糖椒香麻花点赞">👍 <span class="like-count">94</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏红糖椒香麻花">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="jelly">
+          <div class="card-media">
+            <span class="card-badge">零添加香精</span>
+            <img src="https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=700&q=70" alt="麻花果冻91白桃果冻杯，半透明果肉纹理清晰可见" loading="lazy" width="700" height="481">
+          </div>
+          <div class="card-body">
+            <h3>白桃果冻杯</h3>
+            <p>果汁入料，凝胶强度刻意压低，入口即碎、回弹缓慢，冷藏后风味更集中。</p>
+            <div class="card-foot">
+              <span class="price">¥36<small>/ 6 杯装</small></span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-like="0" aria-label="为白桃果冻杯点赞">👍 <span class="like-count">151</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏白桃果冻杯">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="jelly">
+          <div class="card-media">
+            <span class="card-badge">低糖</span>
+            <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=700&q=70" alt="麻花果冻91青提果冻，浅绿色果冻表面带细密气泡" loading="lazy" width="700" height="481">
+          </div>
+          <div class="card-body">
+            <h3>青提果冻条</h3>
+            <p>细长条状便于撕开分食，酸甜比接近天然青提，糖度控制更轻，儿童也能放心吃。</p>
+            <div class="card-foot">
+              <span class="price">¥26<small>/ 盒 180g</small></span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-like="0" aria-label="为青提果冻条点赞">👍 <span class="like-count">77</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏青提果冻条">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gift">
+          <div class="card-media">
+            <span class="card-badge">节庆首选</span>
+            <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=700&q=70" alt="麻花果冻91双味礼盒，内分麻花格与果冻格并配红色腰封" loading="lazy" width="700" height="481">
+          </div>
+          <div class="card-body">
+            <h3>酥糯双味礼盒</h3>
+            <p>一侧麻花、一侧果冻，开盒即见对比。腰封可定制贺词，适合节日赠送与商务往来。</p>
+            <div class="card-foot">
+              <span class="price">¥128<small>/ 盒双拼</small></span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-like="0" aria-label="为酥糯双味礼盒点赞">👍 <span class="like-count">203</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏酥糯双味礼盒">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gift">
+          <div class="card-media">
+            <span class="card-badge">企业定制</span>
+            <img src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?auto=format&fit=crop&w=700&q=70" alt="麻花果冻91企业定制礼袋，牛皮纸袋印有品牌标识" loading="lazy" width="700" height="481">
+          </div>
+          <div class="card-body">
+            <h3>企业定制伴手礼</h3>
+            <p>支持 LOGO 烫印与内页卡片定制，起订量灵活，麻花与果冻可自由配比。</p>
+            <div class="card-foot">
+              <span class="price">面议<small>/ 按需报价</small></span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-like="0" aria-label="为企业定制伴手礼点赞">👍 <span class="like-count">58</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false" aria-label="收藏企业定制伴手礼">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工艺 -->
+  <section class="section section-alt" id="craft" aria-labelledby="craftTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Craft &amp; Process</span>
+        <h2 id="craftTitle">麻花果冻91 的手工工艺是怎么做的</h2>
+        <p>麻花的难点在于“酥”，果冻的难点在于“弹”。两类成品对温度与时间的敏感度完全不同，麻花果冻91把两条工艺链分开管理，各自设卡把关。</p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <ul class="timeline">
+            <li>
+              <h3>一、和面与醒发</h3>
+              <p>面粉、鸡蛋与少量植物油按比例混合，低温慢醒至面筋充分舒展。这一步决定麻花咬下去的层次，醒发不足会发硬，过度则会失去脆感。</p>
+            </li>
+            <li>
+              <h3>二、三股拧合与搓条</h3>
+              <p>手工搓条再拧成三股，每股粗细需均匀。机器可替代八成工作量，最后的收口仍由师傅手工完成，保证炸后形态不散。</p>
+            </li>
+            <li>
+              <h3>三、双油温分炸</h3>
+              <p>先以中温让内部定型，再升至高温逼出残油，出锅金黄而不焦。油温每天校准两次，批次记录同步进车间台账。</p>
+            </li>
+            <li>
+              <h3>四、果冻配比与灌装</h3>
+              <p>果汁与凝胶剂按批次试制，测回弹曲线后再放大投料。灌装后静置冷却，避免气泡影响透亮度与口感。</p>
+            </li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=70" alt="麻花果冻91车间内师傅手工搓制麻花面坯的场景" loading="lazy" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="section section-ink" aria-labelledby="dataTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">By The Numbers</span>
+        <h2 id="dataTitle">把标准写进每一批麻花果冻91</h2>
+        <p>手工不等于随意。麻花果冻91把关键环节量化，让老师傅的经验能被记录、被复用，也让合作方拿到手的产品稳定可预期。</p>
+      </div>
+      <div class="figure-strip">
+        <div class="figure"><strong>24 小时</strong><span>从揉面到成品封装的完整周期</span></div>
+        <div class="figure"><strong>≤ 2 次</strong><span>每批产品的控温校验频次下限</span></div>
+        <div class="figure"><strong>98.2%</strong><span>近一年渠道订单按时交付率</span></div>
+        <div class="figure"><strong>6 项</strong><span>出厂前的感官与理化检测项目</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Brand News</span>
+        <h2 id="newsTitle">麻花果冻91 品牌动态</h2>
+        <p>关于新品试制、门店开设与渠道合作的近况，持续更新，方便老顾客与合作伙伴了解我们在做什么。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><b>12</b><span>2026/12</span></div>
+          <div>
+            <h3>冬季限定「姜汁红糖麻花」完成第三轮试吃</h3>
+            <p>新口味在原有红糖体系里加入少量姜汁，暖感更明显。试吃反馈显示酥度保持良好，计划在下月初进入小批量生产。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>03</b><span>2026/12</span></div>
+          <div>
+            <h3>果冻产线引入恒温冷却通道</h3>
+            <p>冷却阶段改为分区恒温，果冻杯的透亮度与脱模完整度同步提升，单批次的返工率明显下降。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>21</b><span>2026/11</span></div>
+          <div>
+            <h3>第 32 城门店落地，麻花果冻91 覆盖华东区域</h3>
+            <p>新店位于社区商圈，主打当日现制麻花与冷藏果冻的组合购买，开业首周客流超出预期。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>09</b><span>2026/11</span></div>
+          <div>
+            <h3>双味礼盒腰封开放个性定制</h3>
+            <p>企业客户可提交祝福语与 LOGO 文件，最小起订量下调，适用于年会、节庆与客户回访场景。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于麻花果冻91 的常见问答</h2>
+        <p>以下是顾客与合作伙伴问得最多的问题，点击标题即可展开查看。</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>麻花和果冻放在同一品牌里，会不会互相影响风味？</summary>
+          <div class="faq-answer">两条产线独立分区、独立工位，成品分格存放。礼盒内麻花与果冻之间有隔层，运输途中不会串味，开封后建议分装保存。</div>
+        </details>
+        <details>
+          <summary>手工麻花的保质期一般多久，怎么保存更酥？</summary>
+          <div class="faq-answer">未开封常温下约 45 天，开封后建议放入密封袋并置于阴凉干燥处，三天内食用口感最佳。避免与高湿环境同放，以免回潮影响酥度。</div>
+        </details>
+        <details>
+          <summary>果冻产品适合儿童和老人吗？</summary>
+          <div class="faq-answer">我们采用低糖配方，凝胶强度偏柔，入口易碎。给低龄儿童食用时仍建议切小块并由成人照看，避免整杯吞咽。</div>
+        </details>
+        <details>
+          <summary>是否接受门店加盟与小批量批发？</summary>
+          <div class="faq-answer">接受。麻花果冻91提供整店输出与货品配送两种合作方式，起订量根据产品品类不同而设定，可在下方合作咨询表单留言，我们会按区域安排对接人。</div>
+        </details>
+        <details>
+          <summary>礼盒上的文字可以改成企业祝福语吗？</summary>
+          <div class="faq-answer">可以。支持腰封贺词与内页卡片定制，LOGO 需提供矢量文件，排版确认后进入生产，一般 5 至 7 个工作日完成。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作 -->
+  <section class="section" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Partner With Us</span>
+        <h2 id="contactTitle">与麻花果冻91 合作</h2>
+        <p>无论你是想开一家社区零食小店、采购节庆礼盒，还是希望把麻花与果冻引入自己的渠道，都可以先留下需求，我们会在两个工作日内回应。</p>
+      </div>
+
+      <div class="coop">
+        <div class="form-card">
+          <form id="coopForm" novalidate>
+            <div class="field">
+              <label for="name">联系人称呼</label>
+              <input id="name" name="name" type="text" placeholder="请输入您的姓名或称呼" required>
+            </div>
+            <div class="field">
+              <label for="phone">联系电话</label>
+              <input id="phone" name="phone" type="tel" placeholder="便于回访的手机号" required>
+            </div>
+            <div class="field">
+              <label for="type">合作类型</label>
+              <select id="type" name="type">
+                <option value="门店加盟">门店加盟</option>
+                <option value="批发供货">批发供货</option>
+                <option value="企业礼盒定制">企业礼盒定制</option>
+                <option value="其他咨询">其他咨询</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="msg">需求说明</label>
+              <textarea id="msg" name="msg" rows="4" placeholder="所在城市、预计规模或其他想了解的内容"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">提交合作咨询</button>
+            <p class="form-note">提交即表示同意我们就本次咨询与您联系，信息仅用于合作沟通。</p>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div>
+          <h3>三种合作方式</h3>
+          <p>麻花果冻91按合作深度提供不同支持：轻量的货品直供、中度的区域代理，以及完整的门店共建。多数合作方会从货品直供起步，稳定后再读区域合作。</p>
+          <h3>我们能提供的支持</h3>
+          <ul class="timeline" style="border-left-color:var(--accent)">
+            <li>
+              <h3>产品与配方</h3>
+              <p>全品类供货，含节令限定口味，按季节调整主推结构。</p>
+            </li>
+            <li>
+              <h3>陈列与物料</h3>
+              <p>提供货架陈列图、价签与宣传物料，降低门店启动成本。</p>
+            </li>
+            <li>
+              <h3>售后与补货</h3>
+              <p>临期提醒与快速补货机制，减少压货与缺货带来的损耗。</p>
+            </li>
+          </ul>
+          <p style="margin-top:18px">你也可以直接拨打合作专线，说明所在区域与需求类型，我们会按片区分派对接人。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>麻花果冻91</h3>
+        <p>专注手工麻花与鲜果果冻的现制零食品牌，坚持小批量手工环节与分线管理，为消费者与渠道伙伴提供酥脆、柔滑、稳定可预期的产品体验。</p>
+      </div>
+      <div>
+        <h3>产品导航</h3>
+        <ul class="footer-links">
+          <li><a href="#products">手工麻花系列</a></li>
+          <li><a href="#products">鲜果果冻系列</a></li>
+          <li><a href="#products">双味礼盒</a></li>
+          <li><a href="#craft">手工工艺</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>品牌信息</h3>
+        <ul class="footer-links">
+          <li><a href="#news">品牌动态</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">合作咨询</a></li>
+          <li><a href="#top">回到首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul class="footer-links">
+          <li>合作专线：400-000-9191</li>
+          <li>服务时间：每日 09:00 - 20:00</li>
+          <li>企业合作：bd@mahuaguodong91.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 麻花果冻91 版权所有</span>
+      <span>手工麻花 · 鲜果果冻 · 礼盒定制</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"麻花果冻91",
+  "description":"麻花果冻91是专注手工麻花与鲜果果冻的现制零食品牌，提供礼盒定制、门店加盟与渠道批发合作。",
+  "slogan":"一酥一弹的经典零食",
+  "url":"https://www.mahuaguodong91.example/",
+  "foundingDate":"2008",
+  "sameAs":[],
+  "makesOffer":[
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"原味酥脆麻花"}},
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"白桃果冻杯"}},
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"酥糯双味礼盒"}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"麻花和果冻放在同一品牌里，会不会互相影响风味？","acceptedAnswer":{"@type":"Answer","text":"两条产线独立分区、独立工位，成品分格存放。礼盒内麻花与果冻之间有隔层，运输途中不会串味。"}},
+    {"@type":"Question","name":"手工麻花的保质期一般多久，怎么保存更酥？","acceptedAnswer":{"@type":"Answer","text":"未开封常温下约45天，开封后建议密封并置于阴凉干燥处，三天内食用口感最佳。"}},
+    {"@type":"Question","name":"是否接受门店加盟与小批量批发？","acceptedAnswer":{"@type":"Answer","text":"接受。麻花果冻91提供整店输出与货品配送两种合作方式，起订量根据产品品类设定。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 卡片分类筛选 */
+  var tags = document.querySelectorAll('.tag');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.classList.remove('is-active'); });
+      tag.classList.add('is-active');
+      var f = tag.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-cat') === f);
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      var empty = document.getElementById('emptyTip');
+      if(shown === 0 && !empty){
+        var tip = document.createElement('p');
+        tip.id = 'emptyTip';
+        tip.className = 'empty-tip';
+        tip.textContent = '该分类下暂无产品，换个标签看看。';
+        document.getElementById('cardGrid').appendChild(tip);
+      } else if(shown > 0 && empty){
+        empty.remove();
+      }
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var isLiked = btn.classList.toggle('is-liked');
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      countEl.textContent = isLiked ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+      showToast(isLiked ? '已为这款麻花果冻91产品点赞' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('is-saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏，可在合作表单中备注' : '已取消收藏');
+    });
+  });
+
+  /* 表单提交 */
+  var coopForm = document.getElementById('coopForm');
+  var formMsg = document.getElementById('formMsg');
+  coopForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    if(!name || !phone){
+      formMsg.style.color = '#c1440e';
+      formMsg.textContent = '请填写联系人与联系电话后再提交。';
+      return;
+    }
+    if(!/^1\d{10}$|^0\d{2,3}-?\d{7,8}$/.test(phone)){
+      formMsg.style.color = '#c1440e';
+      formMsg.textContent = '手机号或座机号格式似乎不对，请再核对一次。';
+      return;
+    }
+    formMsg.style.color = '#1f6f6b';
+    formMsg.textContent = '提交成功，麻花果冻91 的合作专员将尽快与您取得联系。';
+    coopForm.reset();
+    showToast('合作咨询已提交');
+  });
+
+  /* 回到顶部 + 顶部进度条 */
+  var toTop = document.getElementById('toTop');
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    if(y > 420){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航当前项高亮 */
+  var sections = document.querySelectorAll('main section[id], main[id]');
+  var navAnchors = navLinks.querySelectorAll('a');
+  if('IntersectionObserver' in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.id;
+          navAnchors.forEach(function(a){
+            var href = a.getAttribute('href');
+            a.classList.toggle('is-current', href === '#' + id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
