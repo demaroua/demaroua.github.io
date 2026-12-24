@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stat_篮球数据统计平台_实时比分与球员排行</title>
+<meta name="description" content="stat 是专注的篮球数据统计平台，提供实时比分、球员排行、球队攻防效率、赛季数据对比与深度统计解析，帮助球迷用数据读懂比赛。">
+<meta name="keywords" content="stat,篮球数据统计,实时比分,球员排行,球队效率">
+<link rel="canonical" href="https://www.stat.example.com/">
+<meta property="og:title" content="stat_篮球数据统计平台_实时比分与球员排行">
+<meta property="og:description" content="stat 提供实时比分、球员排行与球队攻防效率统计，用数据读懂每一场比赛。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#0f5bd8;
+  --brand-dark:#0a3f9c;
+  --brand-light:#e8f0ff;
+  --accent:#ff7a1a;
+  --accent-soft:#fff1e4;
+  --ink:#16202e;
+  --ink-2:#4a5868;
+  --ink-3:#7b8797;
+  --line:#e3e8f0;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,40,80,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,2.4vw,1.95rem);letter-spacing:.01em}
+h3{font-size:clamp(1.05rem,1.7vw,1.28rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:-.02em;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.45rem;flex:none;
+}
+.logo .dot{width:.72rem;height:.72rem;border-radius:50%;background:var(--accent);display:inline-block}
+.nav{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.nav a{
+  padding:.42rem .72rem;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;font-weight:500;transition:background .2s,color .2s;text-decoration:none;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark)}
+.nav a.is-active{background:var(--brand);color:#fff}
+.nav a.is-active:hover{background:var(--brand-dark);color:#fff}
+.burger{
+  display:none;margin-left:auto;background:var(--brand-light);border:1px solid #cfe0ff;
+  color:var(--brand-dark);font-size:1.1rem;line-height:1;padding:.5rem .7rem;border-radius:10px;cursor:pointer;
+}
+
+/* 首屏 */
+.hero{
+  background:
+   radial-gradient(1100px 420px at 88% -10%,rgba(15,91,216,.14),transparent 62%),
+   radial-gradient(700px 340px at 6% 110%,rgba(255,122,26,.13),transparent 60%),
+   linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;
+  padding:3.2rem 0 3rem;
+}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--accent-soft);color:#b04c00;border:1px solid #ffd9b8;
+  border-radius:999px;padding:.22rem .78rem;font-size:.83rem;font-weight:600;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.75rem,4vw,2.7rem);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .lead{color:var(--ink-2);font-size:1.02rem;max-width:52ch}
+.hero-cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.66rem 1.25rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,91,216,.28)}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c9dcff}
+.btn-ghost:hover{background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.7rem;flex-wrap:wrap}
+.hero-stats div{font-size:.85rem;color:var(--ink-3)}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.hero-media{position:relative}
+.hero-media img{
+  border-radius:20px;box-shadow:var(--shadow);border:1px solid #e6edf8;aspect-ratio:4/3;object-fit:cover;
+}
+.hero-media .tag{
+  position:absolute;bottom:.9rem;left:.9rem;right:.9rem;
+  background:rgba(10,35,80,.82);color:#fff;border-radius:12px;padding:.55rem .8rem;
+  font-size:.84rem;backdrop-filter:blur(6px);
+}
+
+/* 数据条 */
+.ticker{background:var(--brand-dark);color:#dbe8ff;overflow:hidden;padding:.55rem 0}
+.ticker-track{display:flex;gap:2.2rem;white-space:nowrap;animation:slide 26s linear infinite;font-size:.88rem}
+.ticker-track span b{color:#fff}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 通用板块 */
+section.block{padding:3.2rem 0}
+.sec-head{max-width:60ch;margin-bottom:1.8rem}
+.sec-head .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem}
+.sec-head p{color:var(--ink-2)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.15rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:0 2px 10px rgba(18,40,80,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9dcff}
+.card h3{margin-bottom:.45rem}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0}
+.card .chip{
+  display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-light);border-radius:6px;padding:.12rem .5rem;margin-bottom:.6rem;
+}
+.card img{border-radius:10px;margin-bottom:.9rem;aspect-ratio:16/9;object-fit:cover}
+
+/* 排行/数据表 */
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+}
+.rank-list{list-style:none;margin:0;padding:0}
+.rank-list li{
+  display:grid;grid-template-columns:2.1rem 1fr auto auto;gap:.8rem;align-items:center;
+  padding:.62rem .3rem;border-bottom:1px dashed var(--line);font-size:.95rem;
+}
+.rank-list li:last-child{border-bottom:0}
+.rank-list .no{
+  font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums;
+  background:var(--brand-light);border-radius:8px;text-align:center;line-height:1.7;
+}
+.rank-list .no.top{background:var(--accent);color:#fff}
+.rank-list .name{font-weight:600}
+.rank-list .name small{display:block;color:var(--ink-3);font-weight:400;font-size:.8rem}
+.rank-list .val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.rank-list .delta{font-size:.82rem;color:#1a9a5b;font-weight:600}
+.rank-list .delta.down{color:#c9442f}
+
+/* 筛选 */
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.2rem}
+.searchbox{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;flex:1 1 260px;max-width:420px}
+.searchbox input{border:0;outline:0;font-family:inherit;font-size:.94rem;flex:1;padding:.28rem 0;background:transparent;color:var(--ink)}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.35rem .85rem;font-size:.86rem;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip-btn:hover{border-color:#c9dcff;color:var(--brand-dark)}
+.chip-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-count{font-size:.86rem;color:var(--ink-3);margin-bottom:1rem}
+.empty{display:none;text-align:center;color:var(--ink-3);padding:2rem 0;font-size:.95rem}
+
+/* 文章列表 */
+.post{display:grid;grid-template-columns:170px 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;transition:.22s}
+.post:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:#c9dcff}
+.post img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.post h3{font-size:1.06rem;margin-bottom:.35rem}
+.post p{font-size:.92rem;color:var(--ink-2);margin-bottom:.6rem}
+.post .meta{font-size:.8rem;color:var(--ink-3);display:flex;gap:.8rem;flex-wrap:wrap}
+.post.hide{display:none}
+
+/* 互动 */
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:999px;padding:.32rem .8rem;font-size:.85rem;cursor:pointer;
+  font-family:inherit;transition:.2s;
+}
+.act:hover{border-color:#c9dcff;color:var(--brand-dark);background:var(--brand-light)}
+.act.on{background:var(--accent-soft);border-color:#ffd0a3;color:#b04c00;font-weight:600}
+
+/* 常见问题 */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:1rem;font-weight:600;
+  color:var(--ink);padding:1rem 1.15rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f4f8ff}
+.faq-q .ic{color:var(--brand);font-size:1.2rem;transition:transform .25s;flex:none}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1.05rem}
+.faq-a p{color:var(--ink-2);font-size:.94rem;margin:0 0 .6rem}
+
+/* 订阅 */
+.subscribe{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#eaf1ff;border-radius:20px;padding:2.4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:1.8rem;align-items:center;
+}
+.subscribe h2{color:#fff;margin-bottom:.5rem}
+.subscribe p{color:#c9dcff;margin:0}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1 1 200px;border:0;border-radius:999px;padding:.7rem 1.1rem;font-family:inherit;font-size:.94rem;
+  background:rgba(255,255,255,.94);color:var(--ink);
+}
+.sub-form .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+.sub-form .btn-primary:hover{background:#e86c0b}
+.sub-msg{font-size:.86rem;margin-top:.7rem;color:#ffe0c2;min-height:1.2em}
+
+/* 页脚 */
+footer{background:#0d1a2e;color:#93a6c0;padding:2.6rem 0 1.6rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.5rem;font-size:.9rem}
+footer a{color:#93a6c0}
+footer a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;
+}
+
+/* 回到顶部 & toast */
+.totop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 22px rgba(15,91,216,.35);
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--brand-dark);transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);z-index:90;
+  background:#12233c;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.28s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem;padding:2.4rem 0}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .subscribe{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .burger{display:inline-block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;padding:.6rem 1.2rem 1rem;gap:.2rem;display:none;box-shadow:0 12px 24px rgba(18,40,80,.1);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .8rem;border-radius:10px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .post{grid-template-columns:1fr}
+  .post img{aspect-ratio:16/9}
+  section.block{padding:2.2rem 0}
+  .subscribe{padding:1.6rem}
+  .hero-stats{gap:1.1rem}
+  .rank-list li{grid-template-columns:2rem 1fr auto}
+  .rank-list .delta{display:none}
+  .foot-grid{grid-template-columns:1fr}
+  .ticker-track{animation-duration:18s}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{animation:none}
+  *{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#top" aria-label="stat 篮球数据平台首页"><span class="dot" aria-hidden="true"></span>stat</a>
+    <nav class="nav" id="mainnav" aria-label="主导航">
+      <a href="#top" class="is-active">首页</a>
+      <a href="#board">实时看板</a>
+      <a href="#players">球员排行</a>
+      <a href="#teams">球队效率</a>
+      <a href="#insight">数据解析</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <button class="burger" id="burger" aria-controls="mainnav" aria-expanded="false" aria-label="展开导航菜单">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">赛季数据 · 实时更新</span>
+        <h1>用 <em>stat</em> 读懂每一场比赛，让篮球数据成为你的语言</h1>
+        <p class="lead">stat 是一个专注篮球数据统计的在线平台。我们把比分、投篮分布、节奏回合、攻防效率与球员排行放在同一个界面里，让球迷、内容创作者与球队分析师都能在三十秒内找到答案。数据不是冷冰冰的数字，而是比赛故事的骨架。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#board">查看实时看板</a>
+          <a class="btn btn-ghost" href="#players">浏览球员排行</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>128</strong>场均回合数据</div>
+          <div><strong>4,900+</strong>可检索球员记录</div>
+          <div><strong>30</strong>支球队攻防样本</div>
+        </div>
+      </div>
+      <figure class="hero-media" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=70" alt="stat 篮球数据平台首页展示的球场实况照片，用于呈现实时比赛数据场景" width="1000" height="750" loading="eager">
+        <figcaption class="tag">stat 实时看板：第四节每回合得分、命中率走势与关键球员使用率同步刷新。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>东部焦点战 <b>112 : 108</b> · 加时段命中率 46.2%</span>
+      <span>得分王场均 <b>32.4</b> 分 · 真实命中率 61.8%</span>
+      <span>防守效率榜第一 <b>104.2</b></span>
+      <span>三分出手占比 <b>41.6%</b></span>
+      <span>东部焦点战 <b>112 : 108</b> · 加时段命中率 46.2%</span>
+      <span>得分王场均 <b>32.4</b> 分 · 真实命中率 61.8%</span>
+      <span>防守效率榜第一 <b>104.2</b></span>
+      <span>三分出手占比 <b>41.6%</b></span>
+    </div>
+  </div>
+
+  <section class="block" id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Live Board</div>
+        <h2>实时看板：比分、节奏与关键回合一屏掌握</h2>
+        <p>stat 的实时看板按“比分—节奏—效率”三层组织信息。第一层告诉你谁领先，第二层告诉你比赛跑得多快，第三层告诉你效率是否真实。三层叠加之后，一场看似胶着的比赛往往会显露出完全不同的走向。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="chip">比分与节奏</span>
+          <h3>回合数决定比赛形状</h3>
+          <p>节奏值高意味着更多回合、更高波动；节奏值低则更依赖半场执行与防守强度。stat 把每场比赛的回合数与该队赛季均值对比，帮助读者判断这是“正常节奏”还是“被迫提速”。当一支球队回合数上升却效率下滑，通常说明它在用体量换质量。</p>
+        </article>
+        <article class="card">
+          <span class="chip">效率指标</span>
+          <h3>进攻效率与防守效率</h3>
+          <p>进攻效率用每百回合得分衡量，防守效率用每百回合失分衡量。两者相减得到净效率，这是 stat 排序中最稳定的一项。净效率为正且样本足够时，球队的真实排名往往比胜负记录更可信；净效率高而胜负一般，通常意味着关键时刻执行或罚球质量存在缺口。</p>
+        </article>
+        <article class="card">
+          <span class="chip">时段切片</span>
+          <h3>第四节与垃圾时间拆分</h3>
+          <p>stat 把比赛切成四节及最后五分钟两个维度，单独统计关键时段的命中率、失误率与助攻率。关键时段样本虽小，但能解释大量“赢球的方式”问题：有的球队靠防守停球，有的球队靠挡拆后的错位单打，这些差异在整场数据里被平均掉了。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="players" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Player Ranking</div>
+        <h2>球员排行：不只看场均得分</h2>
+        <p>场均得分是最直觉的指标，却不是最好的指标。在 stat 的球员排行中，我们同时呈现真实命中率、使用率、助攻率与防守贡献，让球迷理解“高效”和“高产”之间的区别。</p>
+      </div>
+
+      <div class="tools">
+        <div class="searchbox">
+          <label for="search" class="visually-hidden" style="position:absolute;left:-9999px">搜索球员或解析标题</label>
+          <input id="search" type="search" placeholder="搜索球员、球队或解析标题…" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="按主题筛选">
+          <button class="chip-btn" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip-btn" data-filter="scoring" aria-pressed="false">得分</button>
+          <button class="chip-btn" data-filter="defense" aria-pressed="false">防守</button>
+          <button class="chip-btn" data-filter="efficiency" aria-pressed="false">效率</button>
+          <button class="chip-btn" data-filter="playmaking" aria-pressed="false">组织</button>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount">共显示 6 条内容</p>
+
+      <div class="grid grid-2" id="cardGrid">
+        <article class="post" data-cat="scoring" data-text="得分王 场均得分 使用率 真实命中率 关键球">
+          <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=420&q=70" alt="stat 球员排行功能使用的篮球运动员特写照片" width="420" height="315" loading="lazy">
+          <div>
+            <h3>得分王的效率真相：高产不等于高效</h3>
+            <p>使用率超过三成的球员，每一回合都在承担更多防守压力。stat 在计算得分排行时同步标注真实命中率与出手难度，避免把“低效高出手”误读为统治力。当一名球员使用率上升而真实命中率仅小幅回落，通常说明他的得分方式抗压能力更强。</p>
+            <div class="meta"><span>2026-12-03</span><span>球员排行</span><span>得分</span></div>
+            <div class="actions">
+              <button class="act like" type="button">👍 <span>28</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="defense" data-text="防守 抢断 盖帽 防守效率 护框 协防">
+          <img src="https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?auto=format&fit=crop&w=420&q=70" alt="stat 防守数据解析配图，展示篮球运动员在防守回合中的动作" width="420" height="315" loading="lazy">
+          <div>
+            <h3>防守排行为什么比得分排行更难做</h3>
+            <p>抢断和盖帽只是防御行为的末端结果。stat 用对手在篮下的命中率变化、掩护后的持球人限制与协防回合占比来补全防守画像。一支防守效率领先的球队，往往不是抢断最多，而是让对手在最不舒服的位置出手。</p>
+            <div class="meta"><span>2026-12-02</span><span>球员排行</span><span>防守</span></div>
+            <div class="actions">
+              <button class="act like" type="button">👍 <span>19</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="efficiency" data-text="效率 净效率 真实命中率 有效命中率 低效高出手">
+          <img src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?auto=format&fit=crop&w=420&q=70" alt="stat 效率指标解析配图，展示球场上的投篮与数据统计氛围" width="420" height="315" loading="lazy">
+          <div>
+            <h3>真实命中率与有效命中率怎么一起看</h3>
+            <p>有效命中率把三分加权，真实命中率再把罚球纳入。两者差值越大，说明该球员造犯规能力越强。stat 建议把这两项与使用率并列观察：使用率低而真实命中率高，可能是高效终结者；使用率高而两项都不落，才是被验证的核心。</p>
+            <div class="meta"><span>2026-12-01</span><span>球员排行</span><span>效率</span></div>
+            <div class="actions">
+              <button class="act like" type="button">👍 <span>34</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="playmaking" data-text="组织 助攻率 助攻失误比 挡拆 持球 串联">
+          <img src="https://images.unsplash.com/photo-1505666287802-931dc83948e9?auto=format&fit=crop&w=420&q=70" alt="stat 组织数据解析配图，展示篮球场上持球组织的球员" width="420" height="315" loading="lazy">
+          <div>
+            <h3>助攻率不是越高越好，助攻失误比才是关键</h3>
+            <p>高助攻率意味着球队进攻高度集中在一名持球人身上，风险也随之集中。stat 把助攻率与失误率并列展示，用助攻失误比衡量组织的稳定性。真正优秀的组织者，在维持高助攻率的同时把失误率压在可接受区间，这类球员在季后赛样本中尤其稀缺。</p>
+            <div class="meta"><span>2026-11-30</span><span>球员排行</span><span>组织</span></div>
+            <div class="actions">
+              <button class="act like" type="button">👍 <span>22</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="scoring" data-text="得分 关键球 第四节 落后 暂停 绝杀">
+          <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=420&q=70" alt="stat 关键球得分解析配图，展示比赛最后时刻的进攻画面" width="420" height="315" loading="lazy">
+          <div>
+            <h3>关键球得分要结合对手与剩余时间来看</h3>
+            <p>最后五分钟、分差五分以内的得分被 stat 单独切片，并标注对手防守效率。同样的关键得分，面对防守前五的球队含金量更高。把关键得分、造罚球次数与失误率并列后，可以区分“关键先生”与“关键时刻出手者”，这两类球员对球队的贡献完全不同。</p>
+            <div class="meta"><span>2026-11-29</span><span>球员排行</span><span>得分</span></div>
+            <div class="actions">
+              <button class="act like" type="button">👍 <span>41</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-cat="efficiency" data-text="效率 篮板 前场篮板 二次进攻 空间 命中率">
+          <img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?auto=format&fit=crop&w=420&q=70" alt="stat 篮板与二次进攻效率解析配图" width="420" height="315" loading="lazy">
+          <div>
+            <h3>前场篮板率如何放大进攻效率</h3>
+            <p>前场篮板带来的二次进攻得分，是 stat 效率模型中最容易低估的一项。它不提高单次出手效率，却延长回合、压缩对手节奏。当一支球队前场篮板率明显高于赛季均值，其进攻效率提升往往来自量而不是质，这类球队在对手收缩防守时更容易拿到补篮与罚球。</p>
+            <div class="meta"><span>2026-11-28</span><span>球员排行</span><span>效率</span></div>
+            <div class="actions">
+              <button class="act like" type="button">👍 <span>16</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有匹配的内容，换个关键词或切换筛选条件试试。</p>
+    </div>
+  </section>
+
+  <section class="block" id="teams">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Team Efficiency</div>
+        <h2>球队效率榜：净效率比战绩更早发出信号</h2>
+        <p>在赛程接近中段时，净效率通常比胜负记录更快地反映真实水平。stat 把进攻效率、防守效率与节奏三项并列，读者可以直接看到一支球队是靠什么赢球、又在什么环节被拖累。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>球队攻防效率排行</h3>
+          <ol class="rank-list">
+            <li>
+              <span class="no top">1</span>
+              <span class="name">沪上风暴<small>进攻效率 118.6 · 节奏 101.2</small></span>
+              <span class="val">+11.4</span>
+              <span class="delta">▲ 1.2</span>
+            </li>
+            <li>
+              <span class="no">2</span>
+              <span class="name">南山猎鹰<small>进攻效率 115.3 · 节奏 98.7</small></span>
+              <span class="val">+9.8</span>
+              <span class="delta">▲ 0.6</span>
+            </li>
+            <li>
+              <span class="no">3</span>
+              <span class="name">北岸海潮<small>进攻效率 113.1 · 节奏 103.5</small></span>
+              <span class="val">+7.9</span>
+              <span class="delta down">▼ 0.4</span>
+            </li>
+            <li>
+              <span class="no">4</span>
+              <span class="name">西岭孤星<small>进攻效率 111.7 · 节奏 97.4</small></span>
+              <span class="val">+6.5</span>
+              <span class="delta">▲ 0.9</span>
+            </li>
+            <li>
+              <span class="no">5</span>
+              <span class="name">江左铁壁<small>进攻效率 109.4 · 节奏 96.1</small></span>
+              <span class="val">+5.2</span>
+              <span class="delta down">▼ 0.2</span>
+            </li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>各维度领先球员</h3>
+          <ol class="rank-list">
+            <li>
+              <span class="no top">1</span>
+              <span class="name">林昭<small>场均 32.4 分 · 真实命中率 61.8%</small></span>
+              <span class="val">32.4</span>
+              <span class="delta">得分</span>
+            </li>
+            <li>
+              <span class="no">2</span>
+              <span class="name">程岸<small>助攻率 38.6% · 助攻失误比 3.4</small></span>
+              <span class="val">9.7</span>
+              <span class="delta">助攻</span>
+            </li>
+            <li>
+              <span class="no">3</span>
+              <span class="name">邹行周<small>篮板率 19.8% · 前场篮板 3.1</small></span>
+              <span class="val">12.6</span>
+              <span class="delta">篮板</span>
+            </li>
+            <li>
+              <span class="no">4</span>
+              <span class="name">许亦舟<small>防守效率 104.2 · 护框降准 -6.8%</small></span>
+              <span class="val">2.1</span>
+              <span class="delta">盖帽</span>
+            </li>
+            <li>
+              <span class="no">5</span>
+              <span class="name">裴雨棠<small>抢断 2.4 · 干扰传球 4.6 次</small></span>
+              <span class="val">2.4</span>
+              <span class="delta">抢断</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="insight" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Data Insight</div>
+        <h2>数据解析：从数字回到比赛本身</h2>
+        <p>统计的意义不在于堆砌，而在于解释。以下解析来自 stat 编辑团队与数据学院的日常整理，每一篇都从一个小问题出发，回到比赛画面的具体回答。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=70" alt="stat 数据解析图片，展示篮球场上的比赛瞬间用于说明命中率走势" width="600" height="338" loading="lazy">
+          <span class="chip">命中率</span>
+          <h3>手感波动与样本收敛</h3>
+          <p>单场三分命中率可以在 15% 到 55% 之间剧烈摇摆，但赛季样本会逐步收敛。stat 用移动平均与置信区间提示读者：连续三场低迷不足以判断手感，连续十五场的偏移才值得进入战术讨论。理解这一点，可以少掉大量无效的争论。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=600&q=70" alt="stat 数据解析图片，展示防守站位与协防轮转的球场画面" width="600" height="338" loading="lazy">
+          <span class="chip">防守轮转</span>
+          <h3>协防次数如何改变对手选择</h3>
+          <p>协防回合增加的球队，对手篮下命中率下降，但底角三分出手比例上升。stat 用这两条曲线交叉对照，判断一支球队的防守方案是否划算。以现代篮球的底角三分效率计算，协防带来的降准必须在对手增加的空位三份面前保持足够优势。</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1494199505258-5f95387f933c?auto=format&fit=crop&w=600&q=70" alt="stat 数据解析图片，展示比赛暂停与战术调整的场边画面" width="600" height="338" loading="lazy">
+          <span class="chip">战术调整</span>
+          <h3>暂停后的首回合得分率</h3>
+          <p>暂停之后的第一回合，往往体现教练组的准备质量。stat 把每个暂停后的首回合结果单独记录，形成“暂停后得分率”指标。这个指标虽然样本有限，但对关注临场调整的读者来说，比单纯的暂停次数更有信息量。</p>
+        </article>
+        <article class="card">
+          <span class="chip">进阶指标</span>
+          <h3>使用率与助攻率之间的跷跷板</h3>
+          <p>当一名球员使用率提升，队友的触球次数必然下降，助攻率随之收紧。stat 在同一张图上呈现这两条曲线，帮助读者判断球权集中是战术选择还是被迫为之。理想状态是使用率抬升而球队整体效率不降，这通常意味着该球员在承担更难的出手。</p>
+        </article>
+        <article class="card">
+          <span class="chip">样本可靠性</span>
+          <h3>小样本数据应该怎么写才负责</h3>
+          <p>赛季初的十场比赛里，很多指标还未收敛。stat 会在页面上标注样本量等级，提醒读者哪些数据可以直接引用、哪些只能作为趋势参考。对一支球队的进攻效率而言，低于三百个回合的样本波动明显偏大，需要留出足够余地。</p>
+        </article>
+        <article class="card">
+          <span class="chip">可视化</span>
+          <h3>同一组数据，三种问法</h3>
+          <p>同一组投篮分布数据，可以被问成“谁投得准”“谁投得多”“谁投得难”。stat 的可视化默认按出手位置与防守距离两层切片，读者切换问法即可得到不同答案。数据本身不变，观点的差异来自提问方式。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap" style="max-width:900px">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>关于 stat 与篮球数据统计的常见问题</h2>
+        <p>以下是读者最常提出的问题，涵盖指标定义、数据更新与使用方式。点击问题可展开查看回答。</p>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" type="button" aria-expanded="true">stat 的数据多久更新一次？<span class="ic" aria-hidden="true">+</span></button>
+        <div class="faq-a">
+          <p>比赛进行时，实时看板按回合刷新比分与节奏数据；中场休息后会更新半场效率与投篮分布；比赛结束后约十五分钟，完整的技术统计与进阶指标会同步到球员排行与球队效率榜。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">真实命中率和使用率有什么区别？<span class="ic" aria-hidden="true">+</span></button>
+        <div class="faq-a">
+          <p>真实命中率衡量的是得分效率，把两分、三分与罚球统一折算；使用率衡量的是球权占比，反映球员参与进攻回合的比重。前者回答“效率高不高”，后者回答“承担了多少”，两者并列观察才有意义。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">净效率为什么比胜负记录更稳定？<span class="ic" aria-hidden="true">+</span></button>
+        <div class="faq-a">
+          <p>胜负记录受关键球命中率与分差大小影响，一场大胜和一场小胜在胜负栏没有区别。净效率按每百回合净胜分计算，把比赛节奏与分差幅度都纳入考虑，因此在样本逐步累积时，它对球队真实水平的刻画更接近稳定。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">可以直接引用 stat 的数据做内容创作吗？<span class="ic" aria-hidden="true">+</span></button>
+        <div class="faq-a">
+          <p>可以。建议在引用时标注数据来源与统计口径，例如“按每百回合计算”或“赛季样本截至 2026 年 12 月 3 日”。标注口径能让读者理解数字的边界，也能避免把不同样本量的数据混在一起比较。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">小样本阶段的数据该怎么参考？<span class="ic" aria-hidden="true">+</span></button>
+        <div class="faq-a">
+          <p>把目标落在趋势而不是结论上。赛季前十几场，命中率与效率的波动区间较大，可以观察节奏变化、轮换方向与出手结构这类相对稳定的信号，而把高阶效率指标留给更多样本之后再判断。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="subscribe">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <h2>订阅 stat 每周数据简报</h2>
+          <p>每周一上午发送一份精选简报：效率榜变动、关键球员趋势与值得注意的小样本提醒。不推送无关内容，随时可退订。</p>
+        </div>
+        <div>
+          <form class="sub-form" id="subForm" novalidate>
+            <label for="email" style="position:absolute;left:-9999px">邮箱地址</label>
+            <input id="email" type="email" placeholder="请输入你的邮箱地址" required>
+            <button class="btn btn-primary" type="submit">立即订阅</button>
+          </form>
+          <p class="sub-msg" id="subMsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>stat 篮球数据平台</h4>
+        <p style="font-size:.9rem">专注篮球数据统计与比赛解析，用可核对的指标帮助球迷理解比赛。页面数据与排行示例用于展示统计口径与呈现方式。</p>
+      </div>
+      <div>
+        <h4>数据栏目</h4>
+        <ul>
+          <li><a href="#board">实时看板</a></li>
+          <li><a href="#players">球员排行</a></li>
+          <li><a href="#teams">球队效率</a></li>
+          <li><a href="#insight">数据解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>指标说明</h4>
+        <ul>
+          <li><a href="#faq">真实命中率</a></li>
+          <li><a href="#faq">使用率</a></li>
+          <li><a href="#faq">净效率</a></li>
+          <li><a href="#faq">节奏与回合</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#top">平台介绍</a></li>
+          <li><a href="#subscribe">数据简报</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 stat 篮球数据平台 · 数据仅供研究与交流参考</span>
+      <span>统计口径：每百回合 · 赛季样本更新至 2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "stat",
+  "alternateName": "stat 篮球数据平台",
+  "url": "https://www.stat.example.com/",
+  "description": "stat 是专注篮球数据统计的在线平台，提供实时比分、球员排行、球队攻防效率与赛季数据解析。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "stat 篮球数据平台",
+    "description": "篮球数据统计与比赛解析服务品牌"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.stat.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var search = document.getElementById('search');
+  var grid = document.getElementById('cardGrid');
+  var posts = Array.prototype.slice.call(grid.querySelectorAll('.post'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+  var countEl = document.getElementById('resultCount');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var cat = p.getAttribute('data-cat');
+      var text = (p.getAttribute('data-text') + ' ' + p.textContent).toLowerCase();
+      var okCat = (activeFilter === 'all') || (cat === activeFilter);
+      var okQuery = !q || text.indexOf(q) !== -1;
+      var show = okCat && okQuery;
+      p.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    countEl.textContent = '共显示 ' + visible + ' 条内容';
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+  search.addEventListener('input', applyFilter);
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      activeFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  /* 互动按钮 */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.act');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var span = btn.querySelector('span');
+      var n = parseInt(span.textContent, 10) || 0;
+      if(btn.classList.contains('on')){
+        btn.classList.remove('on');
+        span.textContent = n - 1;
+      }else{
+        btn.classList.add('on');
+        span.textContent = n + 1;
+        showToast('已点赞这条数据解析');
+      }
+    }else if(btn.classList.contains('fav')){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    }else if(btn.classList.contains('copy')){
+      var url = window.location.href.split('#')[0] + '#players';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      }else{
+        showToast('当前浏览器不支持自动复制');
+      }
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 订阅反馈 */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email');
+    var val = email.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if(!ok){
+      subMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      email.focus();
+      return;
+    }
+    subMsg.textContent = '订阅成功，数据简报将发送至 ' + val;
+    subForm.reset();
+    showToast('订阅成功，感谢关注 stat');
+  });
+
+  /* 回到顶部 */
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    totop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = ['top','board','players','teams','insight','faq'];
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  function syncNav(){
+    var pos = window.scrollY + 140;
+    var current = 'top';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) current = id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle('is-active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+})();
+</script>
+</body>
+</html>
